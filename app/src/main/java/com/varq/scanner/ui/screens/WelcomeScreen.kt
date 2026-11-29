@@ -4,7 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,26 +42,33 @@ import com.varq.scanner.ui.theme.Varq
 fun WelcomeScreen(onStart: () -> Unit) {
     val colors = Varq.colors
     val lang = Language.current()
+    // The start button stays pinned at the bottom; everything above it scrolls, so a small
+    // phone or a large font never pushes the button off the screen.
     Column(
         Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(bottom = 24.dp),
     ) {
-        Spacer(Modifier.height(48.dp))
-        PaperStack(Modifier.fillMaxWidth().height(280.dp))
-        Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.welcome_title), style = MaterialTheme.typography.headlineLarge, color = colors.ink)
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.welcome_body), style = MaterialTheme.typography.bodyLarge, color = colors.muted)
-        Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("English", selected = lang == "en", onClick = { Language.set("en") })
-            Pill("اردو", selected = lang == "ur", onClick = { Language.set("ur") })
-        }
-        Spacer(Modifier.weight(1f))
-        Card(Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = colors.ink)
-                Spacer(Modifier.size(12.dp))
-                Text(stringResource(R.string.welcome_privacy), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().heightIn(min = maxHeight).verticalScroll(rememberScrollState())) {
+                Spacer(Modifier.height(48.dp))
+                PaperStack(Modifier.fillMaxWidth().height(280.dp))
+                Spacer(Modifier.height(24.dp))
+                Text(stringResource(R.string.welcome_title), style = MaterialTheme.typography.headlineLarge, color = colors.ink)
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.welcome_body), style = MaterialTheme.typography.bodyLarge, color = colors.muted)
+                Spacer(Modifier.height(20.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("English", selected = lang == "en", onClick = { Language.set("en") })
+                    Pill("اردو", selected = lang == "ur", onClick = { Language.set("ur") })
+                }
+                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.weight(1f))
+                Card(Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = colors.ink)
+                        Spacer(Modifier.size(12.dp))
+                        Text(stringResource(R.string.welcome_privacy), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                    }
+                }
             }
         }
         Spacer(Modifier.height(12.dp))

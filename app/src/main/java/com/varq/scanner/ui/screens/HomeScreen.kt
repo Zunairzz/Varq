@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -89,7 +91,7 @@ fun HomeScreen(vm: VarqViewModel, nav: NavHostController) {
         Column(Modifier.fillMaxSize()) {
             HomeHeader(onSettings = { nav.navigate(Routes.SETTINGS) })
             if (docs.isEmpty()) {
-                EmptyHome(onIdCard = scanId, onPhotos = pickPhotos, onText = scan)
+                EmptyHome(onIdCard = scanId, onPhotos = pickPhotos, onText = scan, modifier = Modifier.weight(1f))
             } else {
                 LazyColumn(
                     modifier = Modifier.weight(1f),
@@ -267,9 +269,14 @@ private fun Modifier.combinedClickableCompat(onClick: () -> Unit, onLongClick: (
     this.then(Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick))
 
 @Composable
-private fun EmptyHome(onIdCard: () -> Unit, onPhotos: () -> Unit, onText: () -> Unit) {
+private fun EmptyHome(onIdCard: () -> Unit, onPhotos: () -> Unit, onText: () -> Unit, modifier: Modifier = Modifier) {
     val colors = Varq.colors
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+    // Scrolls, and leaves room at the bottom for the floating scan button and the bottom bar,
+    // so the last card is never hidden behind them on a small phone or with a large font.
+    Column(
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp).padding(bottom = 200.dp),
+    ) {
         Spacer(Modifier.height(28.dp))
         Box(
             Modifier.align(Alignment.CenterHorizontally).size(120.dp, 150.dp)
@@ -328,9 +335,10 @@ fun BottomBar(
     showScan: Boolean = true,
 ) {
     val colors = Varq.colors
-    Box(modifier.fillMaxWidth().height(96.dp)) {
+    // The bar grows with the font size instead of cutting its labels; the scan button sits on its top edge.
+    Box(modifier.fillMaxWidth()) {
         Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(72.dp).background(colors.surface),
+            Modifier.padding(top = 24.dp).fillMaxWidth().heightIn(min = 72.dp).background(colors.surface),
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically,
         ) {
