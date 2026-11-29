@@ -22,7 +22,7 @@
 
     <string name="welcome_title">صفحہ اسکین کریں۔\nسیکنڈوں میں شیئر کریں۔</string>
     <string name="welcome_body">نہ اکاؤنٹ، نہ واٹرمارک۔ سب کچھ آپ کے فون میں رہتا ہے۔</string>
-    <string name="welcome_privacy">ورق کیمرہ صرف اسکین کرتے وقت استعمال کرتا ہے۔ کچھ ریکارڈ یا اپلوڈ نہیں ہوتا۔</string>
+    <string name="welcome_privacy">ورق کیمرہ صرف اسکین کرتے وقت استعمال کرتا ہے۔ آپ کے اسکین کبھی اپلوڈ نہیں ہوتے۔</string>
     <string name="welcome_start">اسکین شروع کریں</string>
 
     <string name="search_hint">تلاش کریں — اسکین کے اندر لکھے الفاظ بھی</string>
@@ -166,4 +166,5 @@
     <string name="scan_default_name">اسکین %1$s</string>
     <string name="id_default_name">شناختی کارڈ %1$s</string>
     <string name="photos_default_name">تصاویر %1$s</string>
+    <string name="no_app_to_open">اس فون میں یہ لنک کھولنے والی کوئی ایپ نہیں۔</string>
 </resources>

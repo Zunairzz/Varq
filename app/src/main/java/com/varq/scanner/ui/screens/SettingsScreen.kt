@@ -1,7 +1,10 @@
 package com.varq.scanner.ui.screens
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -43,8 +46,24 @@ import com.varq.scanner.ui.components.SectionLabel
 import com.varq.scanner.ui.components.TopBar
 import com.varq.scanner.ui.theme.Varq
 
-/** Where the privacy policy will live once it is published. */
-private const val PRIVACY_URL = "https://example.com/varq/privacy"
+/** The privacy policy page, published with GitHub Pages from docs/privacy.html. */
+private const val PRIVACY_URL = "https://zunairzz.github.io/Varq/privacy.html"
+
+/**
+ * Opens a link in another app. A phone without Play Store or a browser has no app for it:
+ * the next link is tried, and a message is shown instead of crashing.
+ */
+private fun openLink(context: Context, vararg links: String) {
+    for (link in links) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
+            return
+        } catch (_: ActivityNotFoundException) {
+            // try the next link
+        }
+    }
+    Toast.makeText(context, R.string.no_app_to_open, Toast.LENGTH_LONG).show()
+}
 
 @Composable
 fun SettingsScreen(vm: VarqViewModel, nav: NavHostController) {
@@ -80,11 +99,15 @@ fun SettingsScreen(vm: VarqViewModel, nav: NavHostController) {
             }
             Group(stringResource(R.string.more_section)) {
                 SettingRow(stringResource(R.string.rate_app), "") {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${context.packageName}")))
+                    openLink(
+                        context,
+                        "market://details?id=${context.packageName}",
+                        "https://play.google.com/store/apps/details?id=${context.packageName}",
+                    )
                 }
                 HorizontalDivider(color = colors.line)
                 SettingRow(stringResource(R.string.privacy_policy), "") {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)))
+                    openLink(context, PRIVACY_URL)
                 }
                 HorizontalDivider(color = colors.line)
                 SettingRow(stringResource(R.string.version), version, onClick = null)
