@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ورق</string>
+
+    <string name="back">واپس</string>
+    <string name="cancel">منسوخ</string>
+    <string name="done">ہو گیا</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="share">شیئر</string>
+    <string name="delete">ڈیلیٹ</string>
+    <string name="move">منتقل</string>
+    <string name="rename">نام بدلیں</string>
+    <string name="print">پرنٹ</string>
+    <string name="more">مزید</string>
+    <string name="settings">سیٹنگز</string>
+    <string name="search">تلاش</string>
+    <string name="working">کام ہو رہا ہے…</string>
+    <string name="scan_failed">اسکینر شروع نہیں ہو سکا۔ گوگل پلے سروسز اپڈیٹ کریں۔</string>
+    <string name="saved_to_downloads">ڈاؤن لوڈز میں محفوظ ہو گیا</string>
+    <string name="pages_count">%1$d صفحات</string>
+    <string name="one_page">1 صفحہ</string>
+
+    <string name="welcome_title">صفحہ اسکین کریں۔\nسیکنڈوں میں شیئر کریں۔</string>
+    <string name="welcome_body">نہ اکاؤنٹ، نہ واٹرمارک۔ سب کچھ آپ کے فون میں رہتا ہے۔</string>
+    <string name="welcome_privacy">ورق کیمرہ صرف اسکین کرتے وقت استعمال کرتا ہے۔ کچھ ریکارڈ یا اپلوڈ نہیں ہوتا۔</string>
+    <string name="welcome_start">اسکین شروع کریں</string>
+
+    <string name="search_hint">تلاش کریں — اسکین کے اندر لکھے الفاظ بھی</string>
+    <string name="quick_id">شناختی کارڈ</string>
+    <string name="quick_photos">تصاویر</string>
+    <string name="quick_text">ٹیکسٹ کاپی</string>
+    <string name="quick_merge">جوڑیں</string>
+    <string name="recent">حالیہ</string>
+    <string name="all_files">تمام فائلیں</string>
+    <string name="offline_note">آف لائن۔ آپ کے اسکین کبھی فون سے باہر نہیں جاتے۔</string>
+    <string name="scan_document">دستاویز اسکین کریں</string>
+    <string name="nav_home">ہوم</string>
+    <string name="nav_tools">ٹولز</string>
+    <string name="empty_title">ابھی کچھ اسکین نہیں ہوا</string>
+    <string name="empty_body">بڑا بٹن دبائیں اور کسی بھی صفحے کی طرف کیمرہ کریں۔ کنارے ورق خود ڈھونڈ لے گا۔</string>
+    <string name="try_these">یہ آزمائیں</string>
+    <string name="tip_id">اپنا شناختی کارڈ اسکین کریں</string>
+    <string name="tip_id_sub">دونوں طرف ایک صفحے پر</string>
+    <string name="tip_photos">تصاویر سے پی ڈی ایف بنائیں</string>
+    <string name="tip_photos_sub">گیلری سے چنیں</string>
+    <string name="tip_text">صفحے سے ٹیکسٹ کاپی کریں</string>
+    <string name="tip_text_sub">انگریزی چھپی ہوئی تحریر پر</string>
+    <string name="scan_first">پہلا صفحہ اسکین کریں</string>
+
+    <string name="files">فائلیں</string>
+    <string name="selected_count">%1$d منتخب</string>
+    <string name="select_all">سب منتخب کریں</string>
+    <string name="folder_all">سب</string>
+    <string name="new_folder">+ نیا فولڈر</string>
+    <string name="folder_name">فولڈر کا نام</string>
+    <string name="docs_summary">%1$d دستاویزات · %2$s</string>
+    <string name="newest_first">نئی پہلے</string>
+    <string name="move_to">فولڈر میں منتقل کریں</string>
+    <string name="no_folder">کوئی فولڈر نہیں</string>
+    <string name="delete_confirm_title">%1$d دستاویز ڈیلیٹ کریں؟</string>
+    <string name="delete_confirm_body">یہ فون سے ہٹ جائیں گی۔ واپس نہیں آئیں گی۔</string>
+    <string name="no_files">اس فولڈر میں ابھی کوئی دستاویز نہیں۔</string>
+
+    <string name="search_text_inside">اندر کی تحریر</string>
+    <string name="search_names">فائل کے نام</string>
+    <string name="search_results">%1$d دستاویزات ملیں</string>
+    <string name="search_nothing">کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔</string>
+    <string name="page_n">صفحہ %1$d</string>
+
+    <string name="add_page">صفحہ شامل کریں</string>
+    <string name="sign">دستخط</string>
+    <string name="select_pages">صفحات منتخب کریں</string>
+    <string name="extract_pages">نئی فائل بنائیں</string>
+    <string name="delete_pages">صفحات ڈیلیٹ کریں</string>
+    <string name="move_earlier">پہلے کریں</string>
+    <string name="move_later">بعد میں کریں</string>
+    <string name="tap_to_select">صفحات منتخب کرنے کے لیے ٹیپ کریں</string>
+
+    <string name="ready_to_share">شیئر کے لیے تیار</string>
+    <string name="file_name">فائل کا نام</string>
+    <string name="named_from_text">نام صفحے کی تحریر سے بنا ہے۔ بدلنے کے لیے ٹیپ کریں۔</string>
+    <string name="format_pdf">پی ڈی ایف</string>
+    <string name="format_jpg">تصاویر (JPG)</string>
+    <string name="size">سائز</string>
+    <string name="size_whatsapp">واٹس ایپ کے لیے</string>
+    <string name="size_whatsapp_sub">چھوٹی اور صاف۔ جلدی جاتی ہے۔</string>
+    <string name="size_email">ای میل / دفتر</string>
+    <string name="size_email_sub">پرنٹ کے لیے اچھی</string>
+    <string name="size_best">بہترین کوالٹی</string>
+    <string name="size_best_sub">کیمرے کی پوری تفصیل</string>
+    <string name="no_watermark">نہ واٹرمارک، نہ سائن اپ۔ مفت۔</string>
+    <string name="share_pdf_size">پی ڈی ایف شیئر کریں · %1$s</string>
+    <string name="share_images_size">تصاویر شیئر کریں · %1$s</string>
+    <string name="save_to_phone">فون میں محفوظ کریں</string>
+
+    <string name="id_card">شناختی کارڈ</string>
+    <string name="id_card_sub">آگے اور پیچھے ایک A4 صفحے پر</string>
+    <string name="hide_number">کارڈ نمبر چھپائیں</string>
+    <string name="hide_number_sub">صرف آخری 4 ہندسے نظر آئیں گے</string>
+    <string name="copy_for_stamp">"صرف اس کام کے لیے" مہر</string>
+    <string name="stamp_default">صرف بینک اکاؤنٹ کے لیے کاپی</string>
+    <string name="stamp_text">مہر کی تحریر</string>
+    <string name="stamp_note">مہر کی وجہ سے کوئی آپ کی کاپی کسی اور کام کے لیے استعمال نہیں کر سکتا۔</string>
+    <string name="save_id_card">محفوظ کریں اور شیئر کریں</string>
+    <string name="id_need_two">پہلے کارڈ کا آگے والا، پھر پیچھے والا حصہ اسکین کریں۔</string>
+
+    <string name="tools_title">ٹولز</string>
+    <string name="tools_sub">ہر ٹول مفت ہے اور آف لائن چلتا ہے۔</string>
+    <string name="tool_compress">چھوٹا کریں</string>
+    <string name="tool_compress_sub">واٹس ایپ اور ای میل کے لیے</string>
+    <string name="tool_merge">پی ڈی ایف جوڑیں</string>
+    <string name="tool_merge_sub">کئی فائلیں ایک میں</string>
+    <string name="tool_text">ٹیکسٹ کاپی</string>
+    <string name="tool_text_sub">کسی بھی اسکین سے</string>
+    <string name="tool_sign">دستخط</string>
+    <string name="tool_sign_sub">ایک بار بنائیں، بار بار لگائیں</string>
+    <string name="tool_photos">تصاویر سے پی ڈی ایف</string>
+    <string name="tool_photos_sub">گیلری سے</string>
+    <string name="tool_split">صفحات الگ کریں</string>
+    <string name="tool_split_sub">صرف ضروری صفحات رکھیں</string>
+    <string name="tool_id">شناختی کارڈ کاپی</string>
+    <string name="tool_id_sub">دونوں طرف، ایک صفحہ</string>
+    <string name="pick_document">دستاویز چنیں</string>
+
+    <string name="text_from_page">صفحہ %1$d کی تحریر</string>
+    <string name="text_sub">انگریزی چھپی تحریر · بدلنے کے لیے ٹیپ کریں</string>
+    <string name="reading_text">صفحہ پڑھا جا رہا ہے…</string>
+    <string name="no_text_found">اس صفحے پر کوئی تحریر نہیں ملی۔</string>
+    <string name="copy_all">ساری تحریر کاپی کریں</string>
+    <string name="copied">کاپی ہو گیا</string>
+    <string name="original_page">اصل صفحہ</string>
+
+    <string name="sign_page">صفحہ %1$d پر دستخط</string>
+    <string name="your_signatures">آپ کے دستخط</string>
+    <string name="draw_new">+ نئے دستخط</string>
+    <string name="draw_here">یہاں انگلی سے دستخط کریں</string>
+    <string name="clear">صاف کریں</string>
+    <string name="add_date">+ آج کی تاریخ</string>
+    <string name="add_text">+ تحریر</string>
+    <string name="drag_hint">کھینچ کر جگہ بدلیں · سلائیڈر سے سائز بدلیں</string>
+    <string name="item_size">سائز</string>
+    <string name="enter_text">شامل کرنے والی تحریر</string>
+
+    <string name="merge_title">پی ڈی ایف جوڑیں</string>
+    <string name="merge_sub">تیروں سے ترتیب بدلیں</string>
+    <string name="add_file">+ ایک اور فائل</string>
+    <string name="new_file">نئی فائل</string>
+    <string name="merge_summary">%1$d صفحات</string>
+    <string name="merge_action">ایک پی ڈی ایف بنائیں</string>
+    <string name="merge_need_two">کم از کم دو فائلیں چنیں۔</string>
+    <string name="merged_name">جوڑی گئی دستاویز</string>
+
+    <string name="general">عام</string>
+    <string name="language">زبان</string>
+    <string name="theme">تھیم</string>
+    <string name="theme_system">فون کے مطابق</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="scanning">اسکیننگ</string>
+    <string name="default_size">شیئر کا عام سائز</string>
+    <string name="more_section">مزید</string>
+    <string name="rate_app">ایپ کو ریٹ کریں</string>
+    <string name="privacy_policy">پرائیویسی پالیسی</string>
+    <string name="version">ورژن</string>
+
+    <string name="scan_default_name">اسکین %1$s</string>
+    <string name="id_default_name">شناختی کارڈ %1$s</string>
+    <string name="photos_default_name">تصاویر %1$s</string>
+</resources>
