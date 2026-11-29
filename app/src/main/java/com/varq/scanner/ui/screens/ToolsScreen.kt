@@ -70,15 +70,16 @@ fun ToolsScreen(vm: VarqViewModel, nav: NavHostController) {
         ToolItem(Icons.Outlined.Badge, R.string.tool_id, R.string.tool_id_sub, blue.first, blue.second, scanId),
     )
 
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
+    // The bottom bar sits below the grid, not on top of it, so the last row is never hidden.
+    Column(Modifier.fillMaxSize()) {
             Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp)) {
                 Text(stringResource(R.string.tools_title), style = MaterialTheme.typography.headlineMedium, color = colors.ink)
                 Text(stringResource(R.string.tools_sub), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
             }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 120.dp),
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -94,9 +95,8 @@ fun ToolsScreen(vm: VarqViewModel, nav: NavHostController) {
                     }
                 }
             }
-        }
         BottomBar(
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier,
             homeSelected = false,
             onHome = { nav.popBackStack(Routes.HOME, inclusive = false) },
             onScan = scan,

@@ -87,15 +87,17 @@ fun HomeScreen(vm: VarqViewModel, nav: NavHostController) {
     }
     val pickPhotos = rememberPhotoPicker { uris -> vm.savePhotos(uris) { nav.openNewDoc(it.id) } }
 
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
+    // The scan button and the bottom bar sit below the content, not on top of it,
+    // so no card is ever hidden behind them, whatever the screen or font size.
+    Column(Modifier.fillMaxSize()) {
             HomeHeader(onSettings = { nav.navigate(Routes.SETTINGS) })
             if (docs.isEmpty()) {
                 EmptyHome(onIdCard = scanId, onPhotos = pickPhotos, onText = scan, modifier = Modifier.weight(1f))
+                ScanFirstButton(onClick = scan, modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 12.dp))
             } else {
                 LazyColumn(
                     modifier = Modifier.weight(1f),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, bottom = 120.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     item { SearchField(onClick = { nav.navigate(Routes.SEARCH) }) }
@@ -141,28 +143,30 @@ fun HomeScreen(vm: VarqViewModel, nav: NavHostController) {
                     }
                 }
             }
-        }
         BottomBar(
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier,
             homeSelected = true,
             onHome = {},
             onScan = scan,
             onTools = { nav.navigate(Routes.TOOLS) { launchSingleTop = true } },
             showScan = docs.isNotEmpty(),
         )
-        if (docs.isEmpty()) {
-            Surface(
-                onClick = scan,
-                shape = RoundedCornerShape(30.dp),
-                color = Varq.colors.accent,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 110.dp).shadow(12.dp, RoundedCornerShape(30.dp)),
-            ) {
-                Row(Modifier.padding(horizontal = 28.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.DocumentScanner, contentDescription = null, tint = Varq.colors.onAccent)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(R.string.scan_first), style = MaterialTheme.typography.labelLarge, color = Varq.colors.onAccent)
-                }
-            }
+    }
+}
+
+/** The large "Scan your first page" button shown while there are no documents yet. */
+@Composable
+private fun ScanFirstButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(30.dp),
+        color = Varq.colors.accent,
+        modifier = modifier.shadow(12.dp, RoundedCornerShape(30.dp)),
+    ) {
+        Row(Modifier.padding(horizontal = 28.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.DocumentScanner, contentDescription = null, tint = Varq.colors.onAccent)
+            Spacer(Modifier.width(10.dp))
+            Text(stringResource(R.string.scan_first), style = MaterialTheme.typography.labelLarge, color = Varq.colors.onAccent)
         }
     }
 }
@@ -271,11 +275,10 @@ private fun Modifier.combinedClickableCompat(onClick: () -> Unit, onLongClick: (
 @Composable
 private fun EmptyHome(onIdCard: () -> Unit, onPhotos: () -> Unit, onText: () -> Unit, modifier: Modifier = Modifier) {
     val colors = Varq.colors
-    // Scrolls, and leaves room at the bottom for the floating scan button and the bottom bar,
-    // so the last card is never hidden behind them on a small phone or with a large font.
+    // Scrolls when the tips do not fit, on a small phone or with a large font.
     Column(
         modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp).padding(bottom = 200.dp),
+            .padding(horizontal = 20.dp).padding(bottom = 16.dp),
     ) {
         Spacer(Modifier.height(28.dp))
         Box(
